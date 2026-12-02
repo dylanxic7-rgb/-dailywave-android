@@ -5,7 +5,6 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.Gravity
-import android.view.ViewGroup
 import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -27,7 +26,7 @@ class MainActivity : Activity() {
         root.addView(url, LinearLayout.LayoutParams(-1,-2))
         val play = Button(this).apply { text = "Abrir video"; setOnClickListener { val value=url.text.toString().trim(); if(value.isNotEmpty()) loadYoutube(value) else Toast.makeText(this@MainActivity,"Escribe un enlace de YouTube",Toast.LENGTH_SHORT).show() } }
         root.addView(play, LinearLayout.LayoutParams(-1,-2))
-        val local = Button(this).apply { text = "Reproducir archivo de música"; setOnClickListener { val i=Intent(Intent.ACTION_OPEN_DOCUMENT).apply { type="audio/*"; addCategory(Intent.CATEGORY_OPENABLE }; startActivityForResult(i,pickAudio) } }
+        val local = Button(this).apply { text = "Reproducir archivo de música"; setOnClickListener { val i=Intent(Intent.ACTION_OPEN_DOCUMENT).apply { type="audio/*"; addCategory(Intent.CATEGORY_OPENABLE) }; startActivityForResult(i,pickAudio) } }
         root.addView(local, LinearLayout.LayoutParams(-1,-2))
         web = WebView(this).apply { setBackgroundColor(0xFF0C1020.toInt()); settings.javaScriptEnabled=true; settings.domStorageEnabled=true; webChromeClient=WebChromeClient(); webViewClient=WebViewClient() }
         root.addView(web, LinearLayout.LayoutParams(-1,0,1f))
